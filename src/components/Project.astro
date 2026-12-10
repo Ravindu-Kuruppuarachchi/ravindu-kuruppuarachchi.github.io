@@ -5,60 +5,58 @@ interface Props { project: CollectionEntry<'projects'>; large?: boolean; wide?: 
 const { project, large = false, wide = false } = Astro.props;
 const d = project.data;
 const detail = Boolean(project.body?.trim());
+const page = `/projects/${project.id}/`;
+// Projects without a photo use src/icons/<project id>.svg (Lucide, ISC licence).
+const icons = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const icon = icons[`../icons/${project.id}.svg`];
 ---
-<article id={project.id} class:list={['project', { large, wide, bare: !d.image }]} style={`--mask: var(--${d.group})`}
-  data-find={[d.title, d.find, d.tech.join(' '), d.summary, d.group].join(' ').toLowerCase()} data-title={d.title} tabindex="-1">
-  {d.image && (
-    <div class:list={['media vid', d.fit]}>
-      <Image src={d.image} alt={d.alt ?? d.title} widths={[400, 800, 1200]} sizes={large ? '(min-width: 60rem) 50vw, 100vw' : '(min-width: 60rem) 30vw, 100vw'} loading="lazy" />
-    </div>
-  )}
+<article id={project.id} class:list={['project', { large, wide }]}
+  data-find={[d.title, d.find, d.tech.join(' '), d.summary, d.group].join(' ').toLowerCase()} data-title={d.title}>
+  <div class:list={['media', d.fit, { empty: !d.image }]}>
+    {d.image
+      ? <Image src={d.image} alt={d.alt ?? d.title} widths={[400, 800, 1200]} sizes={large ? '(min-width: 60rem) 50vw, 100vw' : '(min-width: 60rem) 30vw, 100vw'} loading="lazy" />
+      : icon && <span class="icon" aria-hidden="true" set:html={icon} />}
+  </div>
   <div class="text">
-    <h3>{detail ? <a href={`/projects/${project.id}/`}>{d.title}</a> : d.title}</h3>
     <p class="when">{d.when}</p>
-    <p>{d.summary}</p>
+    <h3>{detail ? <a href={page}>{d.title}</a> : d.title}</h3>
+    <p class="summary">{d.summary}</p>
     {d.role && <p class="role">{d.role}</p>}
-    <p class="tech">{d.tech.map((tech) => <span>{tech}</span>)}</p>
-    {d.links.length > 0 && <p class="links">{d.links.map((l) => <a href={l.url} aria-label={`${l.label}: ${d.title}`}>{l.label}</a>)}</p>}
+    <p class="tech"><span>Built with</span> {d.tech.join(', ')}</p>
+    {(detail || d.links.length > 0) && (
+      <p class="actions">
+        {detail && <a class="primary" href={page} aria-label={`View project: ${d.title}`}>View project</a>}
+        {d.links.map((l) => <a href={l.url} aria-label={`${l.label}: ${d.title}`}>{l.label}</a>)}
+      </p>
+    )}
   </div>
 </article>
 <style>
-  .project { position: relative; scroll-margin: 4rem; outline: 0 solid var(--mask); }
-  .media { background: color-mix(in srgb, var(--mask) 22%, white); aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 1rem; }
-  .media :global(img), .media video { width: 100%; height: 100%; object-fit: cover; }
-  .media.contain :global(img) { object-fit: contain; padding: .75rem; mix-blend-mode: multiply; }
-  h3 { font-size: 1.45rem; }
-  .text > p + p { margin-top: .6rem; }
-  .when { color: var(--ink-soft); margin: .25rem 0 .6rem; }
-  .role { border-left: .4rem solid var(--mask); padding-left: .75rem; }
-  .tech { color: var(--ink-soft); font-size: .95rem; }
-  .links { font-weight: 600; }
-  .bare { border-top: .5rem solid var(--mask); padding-top: 1rem; }
-  .project:focus-visible { outline: none; }
-  /* Drawn when the "go to" box finds this project: a detector's bounding box. */
-  .project:global(.found)::before { content: ''; position: absolute; inset: -.9rem; border: .3rem solid var(--mask); box-shadow: 0 0 0 2px var(--ink); pointer-events: none; }
-  .project:global(.found)::after { content: attr(data-title); position: absolute; left: -.9rem; bottom: calc(100% + .9rem); background: var(--ink); color: #fff; font-weight: 600; padding: .1rem .6rem; }
+  .project { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; transition: border-color .2s; }
+  .project:hover { border-color: #9fb0ba; }
+  .media { flex: none; aspect-ratio: 16 / 9; background: #fff; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  #echo-guard .media :global(img) { object-position: 50% 18%; } /* keep the microphone in frame */
+  .media.contain :global(img) { object-fit: contain; padding: 1rem; }
+  .empty { display: grid; place-items: center; background: #eef2f4; color: #5f7a89; }
+  .icon :global(svg) { display: block; width: 3.5rem; height: 3.5rem; stroke-width: 1.25; }
+  .text { flex: 1; display: flex; flex-direction: column; padding: 1.5rem; }
+  .when { color: var(--ink-soft); font-size: .875rem; margin-bottom: .35rem; }
+  h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.01em; }
+  .large h3 { font-size: 1.55rem; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .summary { margin-top: .75rem; }
+  .role, .tech { margin-top: .75rem; font-size: .925rem; color: var(--ink-soft); }
+  .role { color: var(--ink); font-weight: 600; }
+  .tech span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+  .actions { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: auto; padding-top: 1.25rem; font-size: .925rem; font-weight: 600; }
+  .actions a { text-decoration-color: #9fb0ba; }
+  .actions a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   @media (min-width: 46rem) {
-    .wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 3.5vw, 3.5rem); align-items: center; }
-    .wide .media { margin: 0; }
+    .wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+    .wide .media { aspect-ratio: auto; height: 100%; min-height: 22rem; border-bottom: 0; border-right: 1px solid var(--line); }
+    .wide .text { justify-content: center; padding: 2.5rem; }
+    .wide .actions { margin-top: 0; }
   }
-  .large h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
-</style>
-
-<style>
- .project { border: 1px solid var(--line); border-radius: .8rem; background: #fff; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
- .project:hover { border-color: #9eafa9; box-shadow: 0 8px 24px #18332b0a; }
- .media { margin-bottom: 0; background: #f1f4f6; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); }
- .text { padding: 1.5rem; }
- h3, .large h3 { font-size: 1.4rem; line-height: 1.25; }
- h3 a { text-decoration: none; }
- h3 a:hover { text-decoration: underline; }
- .bare { border-top: 3px solid var(--mask); padding-top: 0; }
- .tech { display: flex; flex-wrap: wrap; gap: .35rem; }
- .tech span { background: #f1f4f5; padding: .15rem .5rem; border-radius: .25rem; font-size: .75rem; }
- .links { font-size: .86rem; padding-top: .5rem; }
- .role { border-left-width: 2px; font-size: .95rem; }
- .when { font-size: .8rem; }
- .project:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
- @media (min-width: 46rem) { .wide { gap: 0; } .wide .media { height: 100%; border-bottom: 0; border-right: 1px solid var(--line); } }
 </style>

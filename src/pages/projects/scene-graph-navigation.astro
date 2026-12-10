@@ -85,7 +85,7 @@ const steps = [
   </div>
 </Base>
 <style>
-  .top { background: var(--floor); padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .top { background: var(--floor); border-bottom: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5rem); }
   h1 { font-size: clamp(2.3rem, 6.5vw, 5.4rem); max-width: 15ch; }
   .top p { max-width: 62ch; margin-top: 1.25rem; font-size: 1.2rem; }
   .top .links { font-weight: 600; }
@@ -108,7 +108,7 @@ const steps = [
   ul li + li { margin-top: .4rem; }
   table { border-collapse: collapse; width: 100%; margin-block: 1.5rem; }
   th, td { text-align: left; vertical-align: top; padding: .9rem 1.5rem .9rem 0; border-bottom: 1px solid var(--line); }
-  td strong { background: var(--floor); padding: 0 .3rem; }
+  td strong { background: var(--mark); padding: 0 .3rem; }
   small { display: block; color: var(--ink-soft); font-size: .92rem; }
   .back { margin-block: 3rem 5rem; font-weight: 600; }
   @media (min-width: 46rem) { ol { grid-template-columns: repeat(2, 1fr); } .pair { grid-template-columns: 1fr 1.2fr; } .pair:has(figure:first-child) { grid-template-columns: 1.2fr 1fr; } }
