@@ -1,0 +1,15 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "astro": "^7.5.0"
+  }
+}

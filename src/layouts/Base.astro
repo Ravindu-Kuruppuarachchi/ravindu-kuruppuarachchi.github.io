@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/familjen-grotesk/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/media/walkthrough.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="home-link" href="/">Ravindu Kuruppuarachchi</a>
+        <nav aria-label="Main">
+          <a href="/#research">Research</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#about">About</a>
+          <a href="/Ravindu_Kuruppuarachchi_CV.pdf">CV</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-foot" id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <p class="mail"><a href="mailto:ravindukrashmika@gmail.com">ravindukrashmika@gmail.com</a></p>
+        <ul>
+          <li><a href="https://github.com/Ravindu-Kuruppuarachchi">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/ravindu-rashmika">LinkedIn</a></li>
+          <li><a href="https://medium.com/@ravindukrashmika">Medium</a></li>
+          <li><a href="/Ravindu_Kuruppuarachchi_CV.pdf">CV (PDF)</a></li>
+        </ul>
+      </div>
+    </footer>
+
+  </body>
+</html>

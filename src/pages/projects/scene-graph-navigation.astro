@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import overlay from '../../assets/graph_overlay.jpg';
+import graph from '../../assets/diagram_hierarchy_mesh.png';
+import removed from '../../assets/rem.jpg';
+const repo = 'https://github.com/Scene-Graph-Navigation-Dynamic-Sensing/Scene-Graph-Navigation-with-Dynamic-Sensing';
+const steps = [
+  ['Measure depth', 'Depth Anything V3 estimates how far away every pixel is, from one ordinary colour image.'],
+  ['Track the camera', 'DROID-SLAM works out where the camera is. Together with depth, this gives a 3D map of 1 cm blocks aligned with gravity.'],
+  ['Find objects', 'YOLOE outlines objects without a fixed list of categories, and BoT-SORT follows each one from frame to frame.'],
+  ['Merge the views', 'Sightings of the same object from different angles become one 3D object, matched by appearance and by overlap.'],
+  ['Connect them', 'Geometry decides what is on, inside or part of something else. The result is the scene graph.'],
+  ['Follow the command', 'A Qwen language model picks the object you mean from the graph, and A* plans a walkable path to it.'],
+];
+---
+<Base title="Scene graph navigation with dynamic sensing, Ravindu Kuruppuarachchi" description="A quadruped robot that builds a 3D scene graph from a single colour camera and uses it to follow plain-language commands.">
+  <header class="top">
+    <div class="wrap">
+      <h1>Scene graph navigation with dynamic sensing</h1>
+      <p>A four-legged robot builds a 3D graph of the objects around it from a single colour camera, keeps that graph current as the room changes, and uses it to follow plain commands.</p>
+      <p class="links"><a href={repo}>Code on GitHub</a></p>
+      <p class="team">Final year research at the University of Moratuwa, since August 2026. Team: Ravindu Kuruppuarachchi, Malshan K.K.R., Saneewa P.M.G.P.N. and Rivindu Kumarage. Supervised by Dr. Peshala Jayasekara.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <figure class="wide">
+      <div class="vid"><video controls playsinline preload="none" poster="/media/stool.jpg" src="/media/stool.mp4" width="1400" height="504" aria-label="The robot’s camera view and map as it walks to a stool"></video></div>
+      <figcaption>The command is “go to the stool”. Left, the view from the Unitree Go2’s camera in Isaac Sim. Right, the map, with the planned path in blue and the path taken in red. Shown at double speed.</figcaption>
+    </figure>
+
+    <section>
+      <h2>From camera image to destination</h2>
+      <ol>{steps.map(([t, p]) => <li><h3>{t}</h3><p>{p}</p></li>)}</ol>
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>What the graph looks like</h2>
+        <p>Every object hangs from the thing that supports it: the floor holds the table, the table holds the lamp. Extra links record neighbours and things fixed to walls.</p>
+        <p>This lets the robot tell apart two lamps when you ask for “the lamp on the table”.</p>
+      </div>
+      <figure><Image src={graph} alt="Tree diagram: the floor supports a sofa, table and cabinet, which in turn hold a cushion, cup, lamp and book; a picture is attached to a wall" widths={[600, 1000]} sizes="(min-width: 60rem) 50vw, 100vw" /></figure>
+    </section>
+
+    <section class="pair">
+      <figure><Image src={overlay} alt="A simulated living room with each detected object marked by a dot and its name" widths={[600, 960]} sizes="(min-width: 60rem) 50vw, 100vw" /></figure>
+      <div>
+        <h2>A real graph from a test room</h2>
+        <p>Each dot is an object the system found by itself. The room is synthetic, generated with Infinigen, so the true position of every object is known and mistakes can be measured.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>When the room changes</h2>
+      <p class="col">On a new visit the robot lines up what it sees with its stored map and asks, for each object: is it still there? If a table has gone, the things that stood on it are updated too. Everything else stays untouched.</p>
+      <figure class="wide"><Image src={removed} alt="Two views of one room: first with a side table and lamp beside a sofa, then with both gone" widths={[600, 966]} sizes="100vw" /><figcaption>Two visits to the same synthetic room. The side table was taken away together with its lamp.</figcaption></figure>
+    </section>
+
+    <section>
+      <h2>Results so far</h2>
+      <p class="col">These are the team’s results on 3RScan, a set of real indoor scans with human labels.</p>
+      <table>
+        <thead><tr><th scope="col">Question</th><th scope="col">Compared with</th><th scope="col">Our method</th></tr></thead>
+        <tbody>
+          <tr><td>Is each object linked to the right support? <small>539 objects in 60 scans, given the true object shapes</small></td><td>81.4% <small>RelateAnything, a learned model</small></td><td><strong>84.4%</strong> <small>geometry only, no training</small></td></tr>
+          <tr><td>Does the language model pick the right object? <small>49 commands whose relation is in the graph</small></td><td>53% <small>object names only</small></td><td><strong>71%</strong> <small>names and relations</small></td></tr>
+        </tbody>
+      </table>
+      <p class="col">The main limit now is detection. Small objects are often missed, and the graph can only update what it has seen.</p>
+    </section>
+
+    <section>
+      <h2>What I have worked on</h2>
+      <ul>
+        <li>Driving the Go2 to scene graph targets in Isaac Sim.</li>
+        <li>Detection and object matching with YOLOE, including using its own embeddings in place of CLIP.</li>
+        <li>Updating the graph while the robot is moving.</li>
+        <li>Testing geometric rules against RelateAnything for finding what supports what.</li>
+        <li>Nine synthetic rooms for testing, with lighting and colours in Isaac Sim matched to the Blender originals.</li>
+      </ul>
+    </section>
+    <p class="back"><a href="/#projects">See all projects</a></p>
+  </div>
+</Base>
+<style>
+  .top { background: var(--floor); padding-block: clamp(2.5rem, 6vw, 5rem); }
+  h1 { font-size: clamp(2.3rem, 6.5vw, 5.4rem); max-width: 15ch; }
+  .top p { max-width: 62ch; margin-top: 1.25rem; font-size: 1.2rem; }
+  .top .links { font-weight: 600; }
+  .top .team { font-size: 1rem; }
+  section { margin-top: clamp(3.5rem, 7vw, 6rem); }
+  h2 { font-size: clamp(1.8rem, 3.8vw, 3rem); margin-bottom: 1.25rem; }
+  figure { margin: 0; }
+  figure :global(img), figure video { width: 100%; }
+  figcaption { margin-top: .7rem; max-width: 72ch; color: var(--ink-soft); }
+  .wide { margin-top: 2.5rem; }
+  .col { max-width: 66ch; }
+  .pair { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; }
+  .pair p { max-width: 56ch; }
+  .pair p + p { margin-top: 1rem; }
+  ol { margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 2rem clamp(1.5rem, 3vw, 3rem); }
+  ol li { counter-increment: s; }
+  ol h3 { font-size: 1.4rem; margin-bottom: .4rem; }
+  ol h3::before { content: counter(s) '. '; }
+  ul { padding-left: 1.2rem; max-width: 66ch; }
+  ul li + li { margin-top: .4rem; }
+  table { border-collapse: collapse; width: 100%; margin-block: 1.5rem; }
+  th, td { text-align: left; vertical-align: top; padding: .9rem 1.5rem .9rem 0; border-bottom: 1px solid var(--line); }
+  td strong { background: var(--floor); padding: 0 .3rem; }
+  small { display: block; color: var(--ink-soft); font-size: .92rem; }
+  .back { margin-block: 3rem 5rem; font-weight: 600; }
+  @media (min-width: 46rem) { ol { grid-template-columns: repeat(2, 1fr); } .pair { grid-template-columns: 1fr 1.2fr; } .pair:has(figure:first-child) { grid-template-columns: 1.2fr 1fr; } }
+  @media (min-width: 64rem) { ol { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 40rem) { th, td { padding-right: .75rem; } }
+</style>
