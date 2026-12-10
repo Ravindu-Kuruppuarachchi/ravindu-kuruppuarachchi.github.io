@@ -1,5 +1,5 @@
 ---
-title: "Smart Medibox"
+title: "Smart Medibox using Wokwi and Node-RED"
 group: "electronics"
 date: "2025-05"
 when: "May 2025"

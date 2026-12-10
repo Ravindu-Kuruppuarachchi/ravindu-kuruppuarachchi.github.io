@@ -1,5 +1,5 @@
 ---
-title: "Sine-wave generator"
+title: "Wide-Range Low-Distortion Sine-Wave Generator"
 group: "electronics"
 date: "2025-08"
 when: "Aug 2025"

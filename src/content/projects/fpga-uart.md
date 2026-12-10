@@ -1,5 +1,5 @@
 ---
-title: "UART link between two FPGAs"
+title: "UART-Based Data Transmission Between FPGAs"
 group: "electronics"
 date: "2025-08"
 when: "Aug 2025"

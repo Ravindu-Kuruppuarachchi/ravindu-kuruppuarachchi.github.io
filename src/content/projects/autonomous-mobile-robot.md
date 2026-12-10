@@ -1,5 +1,5 @@
 ---
-title: "Autonomous mobile robot"
+title: "Autonomous Mobile Robot (AMR)"
 group: "robotics"
 date: "2025-07"
 when: "Jul 2025"

@@ -1,5 +1,5 @@
 ---
-title: "Echo-Guard noise monitor"
+title: "Echo-Guard - Industrial Noise Monitoring System"
 group: "electronics"
 date: "2025-06"
 when: "Jun 2025"

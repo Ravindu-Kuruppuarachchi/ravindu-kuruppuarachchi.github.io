@@ -1,5 +1,5 @@
 ---
-title: "Finding exoplanets in NASA data"
+title: "NASA Space Apps Challenge 2025 - Exoplanet Detection"
 group: "vision"
 date: "2025-10"
 when: "Oct 2025"

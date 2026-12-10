@@ -1,5 +1,5 @@
 ---
-title: "Scene graph navigation with dynamic sensing"
+title: "Scene Graph-Based Navigation with Dynamic Sensing"
 group: "research"
 date: "2026-08"
 when: "Aug 2026 to now"

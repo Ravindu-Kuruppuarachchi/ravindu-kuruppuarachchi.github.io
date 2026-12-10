@@ -1,5 +1,5 @@
 ---
-title: "Gas level and leak detector"
+title: "Smart Gas Monitoring System"
 group: "electronics"
 date: "2024-06"
 when: "Jun 2024"

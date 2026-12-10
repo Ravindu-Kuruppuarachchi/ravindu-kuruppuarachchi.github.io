@@ -1,5 +1,5 @@
 ---
-title: "EventSync"
+title: "EventSync - Event Management System"
 group: "software"
 date: "2025-04"
 when: "Apr 2025"

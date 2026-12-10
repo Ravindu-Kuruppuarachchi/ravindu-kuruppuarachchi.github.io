@@ -1,5 +1,5 @@
 ---
-title: "Five-band audio equalizer"
+title: "Five Band Audio Equalizer"
 group: "electronics"
 date: "2024-11"
 when: "Nov 2024"

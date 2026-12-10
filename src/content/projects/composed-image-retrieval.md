@@ -1,12 +1,12 @@
 ---
-title: "Searching for clothes with a photo and a sentence"
+title: "Zero-Shot Composed Image Retrieval (CIR)"
 group: "vision"
 date: "2025-10"
 when: "Oct 2025"
 summary: "Pick a shirt, type “make it sleeveless”, and get matching products. A zero-shot retrieval model with a working shop front, StyleNStay."
 tech: ["PyTorch", "BLIP", "TransAgg", "FashionIQ"]
 links: [{"label": "Code on GitHub", "url": "https://github.com/Ravindu-Kuruppuarachchi/Zero-shot-CIR-EN3160-project"}]
-find: "cir stylenstay fashion retrieval multimodal zero-shot shirt"
+find: "clothes search photo cir stylenstay fashion retrieval multimodal zero-shot shirt"
 fit: "cover"
 image: "../../assets/cir4.png"
 alt: "The StyleNStay shop page showing a row of shirts returned by a search"

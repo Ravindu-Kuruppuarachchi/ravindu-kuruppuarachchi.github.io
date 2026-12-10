@@ -1,5 +1,5 @@
 ---
-title: "Identifying jute pests"
+title: "Jute Pest Identification"
 group: "vision"
 date: "2025-11"
 when: "Nov 2025"

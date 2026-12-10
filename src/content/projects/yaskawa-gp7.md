@@ -1,5 +1,5 @@
 ---
-title: "Yaskawa GP7 robot arm"
+title: "Yaskawa GP7 Industrial Robot Arm Simulation"
 group: "robotics"
 date: "2025-12"
 when: "Dec 2025"

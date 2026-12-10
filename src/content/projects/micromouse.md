@@ -1,5 +1,5 @@
 ---
-title: "Micromouse"
+title: "Micromouse - Maze Solving Robot"
 group: "robotics"
 date: "2025-09"
 when: "Sep 2025"

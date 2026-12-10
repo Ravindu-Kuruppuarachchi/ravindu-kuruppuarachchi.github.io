@@ -1,5 +1,5 @@
 ---
-title: "Fine-tuning small models with LoRA and DoRA"
+title: "Parameter-Efficient Fine-Tuning of Vision-Language and Language Models"
 group: "vision"
 date: "2026-11"
 when: "Nov 2026"

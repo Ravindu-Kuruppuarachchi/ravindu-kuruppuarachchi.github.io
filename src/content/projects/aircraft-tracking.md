@@ -1,5 +1,5 @@
 ---
-title: "Tracking aircraft from noisy radar"
+title: "3D Aircraft Tracking with an Extended Kalman Filter"
 group: "robotics"
 date: "2026-11"
 when: "Nov 2026"

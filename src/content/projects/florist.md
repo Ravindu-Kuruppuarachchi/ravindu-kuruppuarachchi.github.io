@@ -1,5 +1,5 @@
 ---
-title: "Florist"
+title: "Florist - Flower Recognition System"
 group: "vision"
 date: "2025-09"
 when: "Sep 2025"
