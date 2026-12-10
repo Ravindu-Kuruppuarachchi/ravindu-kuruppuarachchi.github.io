@@ -3,7 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Project from '../components/Project.astro';
-import photo from '../assets/photo.jpg';
+import photo from '../assets/portrait.jpg';
 
 const all = (await getCollection('projects')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const main = (await getEntry('projects', 'scene-graph-navigation'))!;
@@ -51,7 +51,7 @@ const tools = [
         <p class="hero-bio">I’m Ravindu Kuruppuarachchi, a final year engineering student at the University of Moratuwa. I build systems that help robots understand and interact with the world.</p>
         <div class="hero-actions"><a class="btn" href="#projects">Explore projects <span aria-hidden="true">↗</span></a><a class="secondary" href="/Ravindu_Kuruppuarachchi_CV.pdf">Download CV ↓</a></div>
       </div>
-      <figure class="hero-portrait"><Image src={photo} alt="Ravindu Kuruppuarachchi" width={600} loading="eager" /><figcaption>Electronic &amp; Telecommunication Engineering<br />University of Moratuwa, Sri Lanka</figcaption></figure>
+      <figure class="hero-portrait"><Image src={photo} alt="Ravindu Kuruppuarachchi" width={400} quality={92} loading="eager" /><figcaption>Electronic &amp; Telecommunication Engineering<br />University of Moratuwa, Sri Lanka</figcaption></figure>
     </div>
   </section>
 
@@ -243,7 +243,7 @@ const tools = [
   .secondary { font-weight: 600; text-decoration: none; }
   .intro .availability { font-size: .85rem; margin-top: 1.8rem; color: var(--ink-soft); }
   .hero-portrait { max-width: 25rem; justify-self: end; }
-  .hero-portrait :global(img) { aspect-ratio: 4 / 4.5; object-fit: cover; border-radius: 1rem; }
+  .hero-portrait :global(img) { aspect-ratio: 1; object-fit: cover; border-radius: 1rem; }
   .hero .hero-portrait figcaption { display: block; background: none; color: #aebfc9; font-size: .82rem; margin-top: 1rem; line-height: 1.6; }
   .research .eyebrow { color: #426e67; }
   .research h2 { max-width: 23ch; font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
