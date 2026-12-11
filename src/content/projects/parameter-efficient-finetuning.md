@@ -11,6 +11,7 @@ alt: "Bar chart: tasks completed rose from 46% before fine-tuning to 88% after"
 find: "llm vlm lora dora peft finetuning agent tool calling language model"
 fit: "cover"
 role: "Joint project with Rivindu Kumarage. I built the tool-calling part."
+featured: true
 ---
 ## DoRA on a vision-language model
 
@@ -25,6 +26,19 @@ DoRA’s authors report that it changes weight magnitude and direction in the sa
 
 DoRA scored highest, but its lead over LoRA is within noise. Its learning pattern looked like LoRA’s, so that part of the claim did not transfer.
 
+Training only the vision encoder gave no gain. Training only the language model gave +3.2, though that is within noise too.
+
 ## Tool calling with a 0.5B model
 
-LoRA fine-tuning of Qwen2.5-0.5B raised end-to-end task success in an agent loop from **46% to 88%** on 100 held-out requests. The tuned model solved every two-step tool chain. The base model solved none.
+The model works in a loop with five tools: a calculator, a unit converter, and look-ups for weather, stock prices and a calendar. I fine-tuned Qwen2.5-0.5B with LoRA on 710 generated requests and tested it on 100 new ones, worded differently.
+
+| | Base model | Better prompt | LoRA |
+|---|---|---|---|
+| Right tool and arguments | 35% | 48% | **90%** |
+| Makes no call when none is needed | 90% | 35% | **100%** |
+| Task completed | 46% | 52% | **88%** |
+| Two-step tasks completed | 0% | 0% | **100%** |
+
+A better prompt alone was not enough: the model then called tools it did not need. Training took about five minutes, and the trained weights amount to 1.75% of the model’s parameters.
+
+Both studies run on a free Google Colab GPU.

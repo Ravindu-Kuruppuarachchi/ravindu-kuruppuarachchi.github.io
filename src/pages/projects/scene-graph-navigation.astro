@@ -8,10 +8,10 @@ const repo = 'https://github.com/Scene-Graph-Navigation-Dynamic-Sensing/Scene-Gr
 const steps = [
   ['Measure depth', 'Depth Anything V3 estimates how far away every pixel is, from one ordinary colour image.'],
   ['Track the camera', 'DROID-SLAM works out where the camera is. Together with depth, this gives a 3D map of 1 cm blocks aligned with gravity.'],
-  ['Find objects', 'YOLOE outlines objects without a fixed list of categories, and BoT-SORT follows each one from frame to frame.'],
+  ['Find objects', 'Mask2Former outlines every object in view, and BoT-SORT follows each one from frame to frame. YOLOE, which has no fixed list of categories, takes over when the graph is updated.'],
   ['Merge the views', 'Sightings of the same object from different angles become one 3D object, matched by appearance and by overlap.'],
   ['Connect them', 'Geometry decides what is on, inside or part of something else. The result is the scene graph.'],
-  ['Follow the command', 'A Qwen language model picks the object you mean from the graph, and A* plans a walkable path to it.'],
+  ['Follow the command', 'A language model, Gemini or a local Qwen, picks the object you mean from the graph. A* or Nav2 then plans a walkable path to it.'],
 ];
 ---
 <Base title="Scene Graph-Based Navigation with Dynamic Sensing, Ravindu Kuruppuarachchi" description="A quadruped robot that builds a 3D scene graph from a single colour camera and uses it to follow plain-language commands.">
@@ -60,21 +60,23 @@ const steps = [
 
     <section>
       <h2>Results so far</h2>
-      <p class="col">These are the team’s results on 3RScan, a set of real indoor scans with human labels.</p>
+      <p class="col">These are the team’s results. The first two use 3RScan, a set of real indoor scans with human labels. The third uses Replica, a set of eight detailed indoor scenes, and the last was run in Isaac Sim.</p>
       <table>
         <thead><tr><th scope="col">Question</th><th scope="col">Compared with</th><th scope="col">Our method</th></tr></thead>
         <tbody>
           <tr><td>Is each object linked to the right support? <small>539 objects in 60 scans, given the true object shapes</small></td><td>81.4% <small>RelateAnything, a learned model</small></td><td><strong>84.4%</strong> <small>geometry only, no training</small></td></tr>
           <tr><td>Does the language model pick the right object? <small>49 commands whose relation is in the graph</small></td><td>53% <small>object names only</small></td><td><strong>71%</strong> <small>names and relations</small></td></tr>
+          <tr><td>How many detected objects are real ones? <small>precision over 8 Replica scenes</small></td><td>59.8% <small>YOLOE, finding 60.9% of objects</small></td><td><strong>86.2%</strong> <small>Mask2Former, finding 47.3% of objects</small></td></tr>
+          <tr><td>Does the robot reach its goal? <small>12 trials each, half with a basket moved into the way</small></td><td>4 of 12 <small>A* on the stored map</small></td><td><strong>12 of 12</strong> <small>Nav2 with a live depth camera</small></td></tr>
         </tbody>
       </table>
-      <p class="col">The main limit now is detection. Small objects are often missed, and the graph can only update what it has seen.</p>
+      <p class="col">The main limit now is detection. Mask2Former makes far fewer mistakes and runs about five times faster, but it misses small things such as switches and wall plugs, and the graph can only update what it has seen.</p>
     </section>
 
     <section>
       <h2>What I have worked on</h2>
       <ul>
-        <li>Driving the Go2 to scene graph targets in Isaac Sim.</li>
+        <li>Driving the Go2 to scene graph targets, in Isaac Sim and on the physical robot.</li>
         <li>Detection and object matching with YOLOE, including using its own embeddings in place of CLIP.</li>
         <li>Updating the graph while the robot is moving.</li>
         <li>Testing geometric rules against RelateAnything for finding what supports what.</li>

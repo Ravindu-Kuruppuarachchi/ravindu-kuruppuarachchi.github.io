@@ -14,9 +14,9 @@ const groups = [
   { id: 'software', name: 'Software' },
 ].map((g) => {
   const items = all.filter((p) => p.data.group === g.id);
-  const detailed = items.filter((p) => p.body?.trim())
+  const detailed = items.filter((p) => p.data.featured)
     .sort((a, b) => Number(b.id === 'autonomous-mobile-robot') - Number(a.id === 'autonomous-mobile-robot'));
-  const rest = items.filter((p) => !p.body?.trim());
+  const rest = items.filter((p) => !p.data.featured);
   return { ...g, detailed, rest: [...rest.filter((p) => p.data.image), ...rest.filter((p) => !p.data.image)] };
 });
 const awards = [

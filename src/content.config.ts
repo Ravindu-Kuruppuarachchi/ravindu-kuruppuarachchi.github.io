@@ -16,6 +16,7 @@ const projects = defineCollection({
     alt: z.string().optional(),
     video: z.string().optional(),
     role: z.string().optional(),
+    featured: z.boolean().default(false),
     find: z.string().default(''),
     fit: z.enum(['cover', 'contain']).default('cover'),
   }),
